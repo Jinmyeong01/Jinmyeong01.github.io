@@ -50,7 +50,9 @@ nav a[aria-current]::after{content:'';position:absolute;bottom:15px;width:100%;h
 h1{font-size:clamp(40px,4.52vw,61px);line-height:1.22;letter-spacing:-.055em;font-weight:740}
 h1 span{color:var(--accent);position:relative;white-space:nowrap;display:inline-block;margin-right:.03em}
 h1 span svg{width:105%;height:.23em;position:absolute;left:-3%;bottom:-.07em;color:var(--marker);z-index:-1}
-.summary{margin-top:26px;font-size:clamp(17px,1.47vw,20px);letter-spacing:-.027em;line-height:1.68;color:var(--body);font-weight:460}
+.education{display:flex;align-items:center;gap:9px;margin-top:23px;letter-spacing:-.025em;font-size:clamp(16px,1.38vw,19px);font-weight:570;line-height:1.5}
+.education svg{width:1.26em;height:1.26em;color:var(--accent)}
+.summary{margin-top:20px;font-size:clamp(17px,1.47vw,20px);letter-spacing:-.027em;line-height:1.68;color:var(--body);font-weight:460}
 .links{gap:12px;flex-wrap:wrap;margin-top:32px}
 .button{gap:9px;justify-content:center;min-height:47px;border-radius:11px;border:1px solid color-mix(in srgb,var(--ink) 19%,var(--bg));padding:0 21px;font-size:16px;line-height:1.2;font-weight:610;letter-spacing:-.01em;background:var(--bg);transition:transform .22s,background .22s,border-color .22s,color .22s}
 .button.primary,.filters [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
@@ -91,6 +93,7 @@ section h2::after,footer h2::after{content:'';display:inline-block;background:va
 .info{padding:22px 4px 0}
 .type{gap:11px;font-size:13px;font-weight:700;letter-spacing:.05em;line-height:1.4;color:var(--accent)}
 .type span{font-size:13px;letter-spacing:0;font-weight:520;color:var(--sub);border-left:1px solid var(--line);padding-left:11px;line-height:1}
+.type span:last-child{font-weight:660;color:var(--ink);white-space:nowrap}
 .info h3 a{display:flex;align-items:center;justify-content:space-between;margin-top:6px;font-size:29px;font-weight:735;line-height:1.38;letter-spacing:-.046em;transition:color .2s}
 .info h3 a::after{content:'';position:absolute;inset:0;z-index:1;border-radius:20px}
 .info h3 svg{width:23px;height:23px;stroke-width:1.85;transition:transform .28s}
@@ -170,7 +173,8 @@ dialog::backdrop{background:#0b172b85;backdrop-filter:blur(5px)}
   .intro-text{display:contents}
   .eyebrow{order:0;margin-bottom:12px;font-size:12px}
   h1{order:1;font-size:clamp(32px,8.3vw,48px)}
-  .summary{order:2;font-size:clamp(15px,3.82vw,18px);line-height:1.6;margin-top:17px}
+  .education{order:2;margin-top:16px;font-size:clamp(14px,3.92vw,18px);gap:7px}
+  .summary{order:2;font-size:clamp(15px,3.82vw,18px);line-height:1.6;margin-top:14px}
   .links{order:3;margin-top:23px;gap:9px}
   .button{min-height:43px;font-size:15px;padding:0 clamp(12px,4vw,22px);gap:8px}
   .button svg{width:18px;height:18px}
