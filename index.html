@@ -15,10 +15,10 @@
   <meta property="og:image:alt" content="바닷가에서 찍은 이진명의 프로필 사진">
   <meta property="og:locale" content="ko_KR">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/portfolio.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/portfolio-v2.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
-  <link rel="stylesheet" href="style.css">
-  <script src="main.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="main.js?v=2" defer></script>
 </head>
 <body>
 <a href="#projects" class="skip">프로젝트로 바로가기</a>
@@ -100,20 +100,10 @@
         </div>
         <div class="info">
           <p class="type">AI · BACKEND <span>2026</span><span>팀원</span></p>
-          <h3><a href="#project/dasi" aria-haspopup="dialog">다시찾음<svg aria-hidden="true"><use href="#up-right"/></svg></a></h3>
+          <h3><a href="dasi-find.html">다시찾음<svg aria-hidden="true"><use href="#up-right"/></svg></a></h3>
           <p class="blurb">분실물 사진과 설명을 바탕으로 경찰청 습득물에서 비슷한 물건을 찾아주는 서비스입니다.</p>
           <ul class="tags"><li>Python</li><li>FastAPI</li><li>BGE-M3</li><li>SigLIP2</li></ul>
         </div>
-        <template>
-          <p class="byline">2026 · 4인 팀 프로젝트 · 팀원 · AI 매칭 서버 개발</p>
-          <h4>‘에어팟 케이스’와 ‘흰색 이어폰’을 연결하려면</h4>
-          <p>같은 물건도 잃어버린 사람과 습득한 사람이 다르게 기록합니다. 이름이 정확히 일치하지 않아도 비슷한 물건을 찾을 수 있도록, 습득물 후보에 순위를 매기는 API를 FastAPI로 구현했습니다.</p>
-          <h4>사진이 없는 습득물도 비교하기</h4>
-          <p>BGE-M3로 두 설명의 의미를 비교하고, SigLIP2로 사진끼리 또는 사진과 외형 설명을 비교했습니다. 여기에 물건의 속성, 날짜, 위치를 반영했습니다. 사진이 빠진 경우에는 나머지 항목의 가중치를 다시 계산했습니다.</p>
-          <div class="finding"><strong>24건 → 28건</strong><span>30개 표본에서 정답 사진이 상위 5개 안에 든 횟수</span></div>
-          <p>습득물 30건으로 검색을 실험했습니다. 원래 물품명으로 검색했을 때보다 색상과 모양을 일정한 형식으로 정리했을 때 정답을 4건 더 찾았습니다. 같은 기록의 사진과 설명을 짝지어 평가한 예비 실험입니다.</p>
-          <div class="links"><a class="button primary" href="https://github.com/dasi-find/AI">GitHub <svg><use href="#up-right"/></svg></a><a class="button" href="https://dasifind.vercel.app/">서비스 보기 <svg><use href="#up-right"/></svg></a></div>
-        </template>
       </article>
       <article class="project" data-id="room" data-tags="ai ar">
         <div class="cover room" aria-hidden="true">
@@ -124,22 +114,10 @@
         </div>
         <div class="info">
           <p class="type">AI · AR <span>2026</span><span>팀장</span></p>
-          <h3><a href="#project/room" aria-haspopup="dialog">가상의방<svg aria-hidden="true"><use href="#up-right"/></svg></a></h3>
+          <h3><a href="room-ar.html">가상의방<svg aria-hidden="true"><use href="#up-right"/></svg></a></h3>
           <p class="blurb">가구 사진을 3D 모델로 만들고, 방에 배치한 가구의 크기와 간격을 휴대폰 AR로 확인하는 앱입니다.</p>
           <ul class="tags"><li>TRELLIS</li><li>Python</li><li>Unity</li><li>AR</li></ul>
         </div>
-        <template>
-          <p class="byline">2026 · 4인 팀 프로젝트 · 팀장 · 3D 모델 생성, AR 연동 및 통합</p>
-          <h4>가구를 사기 전에 내 방에 놓아보기</h4>
-          <p>새 침대를 두면 옷장 앞에 얼마나 공간이 남을까요? 가상의방에서는 방 크기를 입력하고 가구를 옮겨 보다가, QR 코드를 읽어 같은 배치를 iPhone 카메라로 확인할 수 있습니다.</p>
-          <h4>상품 사진 한 장에서 3D 가구로</h4>
-          <p>가구 사진을 전처리하고 TRELLIS 모델로 3D 형태를 생성하도록 GPU 추론 과정을 조정했습니다. 판매자가 원본과 결과물을 비교해 공개하면 구매자가 제품 목록에서 그 가구를 선택할 수 있게 연결했습니다.</p>
-          <figure><img src="assets/trellis.webp" width="592" height="250" alt="판매자 검토 화면에 나란히 놓인 소파 원본 사진과 생성 모델"><figcaption>소파 사진과 AI가 만든 3D 모델 비교</figcaption></figure>
-          <h4>가상 공간과 실제 공간 비교하기</h4>
-          <p>Unity에서 편집한 가구의 방향과 간격을 AR에서도 유지하도록 배치 정보를 연동했습니다. 팀원들과 강의실을 직접 측정하고, 같은 공간에서 휴대폰으로 가구 배치를 확인했습니다.</p>
-          <figure><img src="assets/ar.webp" width="1100" height="506" alt="실제 강의실에 의자와 옷장, 침대를 겹쳐 보여주는 AR 화면"><figcaption>iPhone으로 확인한 가구 배치</figcaption></figure>
-          <div class="links"><a class="button primary" href="https://github.com/Jinmyeong01/Room-AR">GitHub <svg><use href="#up-right"/></svg></a><a class="button" href="https://github.com/Jinmyeong01/Room-AR/releases/tag/v0.3.3">Mac 데모 <svg><use href="#up-right"/></svg></a></div>
-        </template>
       </article>
       <article class="project" data-id="boo" data-tags="game">
         <div class="cover birds" aria-hidden="true">
@@ -151,20 +129,10 @@
         </div>
         <div class="info">
           <p class="type">GAME <span>2025</span><span>팀장</span></p>
-          <h3><a href="#project/boo" aria-haspopup="dialog">부우버드<svg aria-hidden="true"><use href="#up-right"/></svg></a></h3>
+          <h3><a href="boo-birds.html">부우버드<svg aria-hidden="true"><use href="#up-right"/></svg></a></h3>
           <p class="blurb">한국외대 백년관을 배경으로 마스코트 ‘부’를 날려 구조물을 무너뜨리는 2D 물리 퍼즐 게임입니다.</p>
           <ul class="tags"><li>Unity</li><li>C#</li><li>Physics 2D</li></ul>
         </div>
-        <template>
-          <p class="byline">2025 · 4인 팀 프로젝트 · 팀장 · 게임 조작, 배경 및 코드 통합</p>
-          <h4>캠퍼스가 게임의 무대가 된다면</h4>
-          <p>한국외국어대학교 글로벌캠퍼스의 백년관과 학교 마스코트 ‘부’를 게임에 담았습니다. ‘부’를 뒤로 당겼다가 놓으면 포물선을 그리며 날아가고, 충돌한 세기에 따라 구조물이 무너집니다.</p>
-          <h4>당기는 동안 예상 경로 보여주기</h4>
-          <p>마우스 위치를 게임 속 좌표로 바꾸고, 캐릭터를 당긴 방향과 거리에 따라 출발 속도를 계산했습니다. 손을 놓기 전에도 경로를 가늠할 수 있도록 중력을 반영한 예상 궤적을 LineRenderer로 그렸습니다.</p>
-          <h4>각자 만든 기능을 한 장면으로</h4>
-          <p>게임의 진행 상태를 enum으로 구분해 캐릭터가 날아가는 중에는 다시 잡을 수 없도록 했습니다. 배경과 바닥을 조정하고 팀원들이 만든 기능을 병합하면서 오브젝트 연결과 충돌 동작을 함께 확인했습니다.</p>
-          <div class="links"><a class="button primary" href="https://github.com/Jinmyeong01/BooBirds_17">GitHub <svg><use href="#up-right"/></svg></a><a class="button" href="https://github.com/Jinmyeong01/BooBirds_17/blob/master/Assets/Scripts/SlingShot.cs">구현 코드 <svg><use href="#up-right"/></svg></a></div>
-        </template>
       </article>
       <article class="project" data-id="rasengan" data-tags="ai ar">
         <div class="cover spiral" aria-hidden="true">
@@ -172,21 +140,10 @@
         </div>
         <div class="info">
           <p class="type">COMPUTER VISION · AR <span>2026</span><span>개인</span></p>
-          <h3><a href="#project/rasengan" aria-haspopup="dialog">나선환 프로젝트<svg aria-hidden="true"><use href="#up-right"/></svg></a></h3>
+          <h3><a href="rasengan.html">나선환 프로젝트<svg aria-hidden="true"><use href="#up-right"/></svg></a></h3>
           <p class="blurb">웹캠으로 손의 움직임을 읽고 손바닥 위에 나선형 구체를 띄우는 개인 학습 프로젝트입니다.</p>
           <ul class="tags"><li>Python</li><li>OpenCV</li><li>MediaPipe</li><li>NumPy</li></ul>
         </div>
-        <template>
-          <p class="byline">2026 · 개인 학습 프로젝트 · 기획부터 구현과 테스트까지</p>
-          <h4>손을 옆으로 돌려도 구체가 따라오려면</h4>
-          <p>컴퓨터 비전을 공부하면서 손의 자세에 반응하는 AR 효과를 만들었습니다. 첫 버전에서는 손가락 끝의 높이로 자세를 판단했습니다. 손을 옆으로 돌리면 구체가 사라지고, 손을 가만히 두어도 구체가 떨렸습니다.</p>
-          <div class="hands"><figure><img src="assets/landmarks.webp" width="580" height="698" alt="손 관절과 구체 중심을 추적하는 디버그 화면"><figcaption>손의 관절과 방향 추적</figcaption></figure><figure><img src="assets/palm.webp" width="322" height="416" alt="옆으로 기울인 손바닥 위에 생성된 파란 구체"><figcaption>위치 보정 후 실행 화면</figcaption></figure></div>
-          <h4>손바닥이 향하는 방향 계산하기</h4>
-          <p>MediaPipe가 추적한 21개 지점 사이의 거리로 손가락이 펴졌는지 판단했습니다. 손목에서 검지와 새끼손가락으로 향하는 두 벡터의 외적으로 손바닥의 방향을 구한 뒤, 그 방향으로 구체를 띄웠습니다.</p>
-          <h4>프레임 사이의 떨림 줄이기</h4>
-          <p>구체의 중심과 반지름에 지수 이동 평균을 적용해 작은 흔들림을 줄였습니다. 웹캠 한 대로 깊이를 추정하다 보니 손바닥과 손등을 구별하기 어려운 각도는 더 개선해야 합니다.</p>
-          <div class="links"><a class="button primary" href="https://jinlight-tech.tistory.com/26">개발 기록 보기 <svg><use href="#up-right"/></svg></a></div>
-        </template>
       </article>
     </div>
   </section>
@@ -220,12 +177,5 @@
     </div>
   </div>
 </footer>
-<dialog id="detail" aria-labelledby="detail-title">
-  <div class="detail-head">
-    <h2 id="detail-title"></h2>
-    <button type="button" class="icon-button" id="dismiss" aria-label="프로젝트 상세 닫기" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
-  </div>
-  <div class="detail-body"></div>
-</dialog>
 </body>
 </html>

@@ -4,9 +4,9 @@ const root = document.documentElement;
 const theme = $('#theme');
 const menu = $('#menu-button');
 const nav = $('#nav');
-const links = $$('nav a');
+const links = $$(document.body.classList.contains('case-page') ? '.section-links a' : 'nav a');
 const projects = $$('.project');
-const detail = $('#detail');
+const casePage = document.body.classList.contains('case-page');
 
 function syncTheme() {
   const dark = root.dataset.theme === 'dark';
@@ -43,7 +43,16 @@ matchMedia('(min-width:761px)').addEventListener('change', () => showMenu(false)
 
 const sections = links.map(link => $(link.hash));
 function trackSection() {
-  if (detail.open) return;
+  if (casePage) {
+    let index = 0;
+    sections.forEach((section, i) => { if (section.getBoundingClientRect().top < 190) index = i; });
+    if (scrollY + innerHeight >= root.scrollHeight - 3) index = sections.length - 1;
+    links.forEach((link, i) => {
+      if (i === index) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
+    return;
+  }
   let active = 0;
   const marker = Math.min(innerHeight * .4, 280);
   sections.forEach((section, index) => {
@@ -76,62 +85,19 @@ function filterBy(button) {
 }
 filters.forEach(button => button.addEventListener('click', () => filterBy(button)));
 
-let lastProject;
-function route() {
-  const project = projects.find(item => location.hash === '#project/' + item.dataset.id);
-  if (!project) {
-    if (detail.open) {
-      detail.close();
-      lastProject?.focus({preventScroll:true});
-      trackSection();
-    }
-    return;
-  }
-  if (project.hidden) filterBy(filters[0]);
-  lastProject = project.querySelector('h3 a');
-  $('#detail-title').textContent = lastProject.textContent;
-  const body = $('.detail-body');
-  body.replaceChildren(project.querySelector('template').content.cloneNode(true));
-  const cover = project.querySelector('.cover').cloneNode(true);
-  cover.querySelectorAll('img').forEach(img => img.loading = 'eager');
-  body.querySelector('.byline').after(cover);
-  body.querySelectorAll('a').forEach(link => {
-    link.target = '_blank';
-    link.rel = 'noopener';
-  });
-  if (!detail.open) detail.showModal();
-  detail.scrollTop = 0;
+// Shared links from the earlier modal-based site.
+function visitLegacyProject() {
+  const pages = new Map([['dasi','dasi-find.html'],['room','room-ar.html'],['boo','boo-birds.html'],['rasengan','rasengan.html']]);
+  const target = pages.get(location.hash.split('#project/')[1]);
+  if (target) location.replace(target);
+  else trackSection();
 }
-projects.forEach(project => {
-  const link = project.querySelector('h3 a');
-  link.addEventListener('click', event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    history.pushState({project:true}, '', link.hash);
-    route();
-  });
-});
-function dismiss() {
-  if (history.state?.project) history.back();
-  else {
-    history.replaceState(null, '', '#projects');
-    route();
-    lastProject?.closest('article').scrollIntoView({block:'center',behavior:'instant'});
-  }
-}
-$('#dismiss').addEventListener('click', dismiss);
-detail.addEventListener('cancel', event => {event.preventDefault(); dismiss();});
-detail.addEventListener('click', event => {
-  if (event.target !== detail) return;
-  const box = detail.getBoundingClientRect();
-  if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dismiss();
-});
-addEventListener('hashchange', () => {route();trackSection();});
-route();
+addEventListener('hashchange', visitLegacyProject);
+visitLegacyProject();
 
 let resetCopy;
 const copy = $('#copy-button');
-copy.addEventListener('click', async () => {
+copy?.addEventListener('click', async () => {
   const address = $('.address a');
   clearTimeout(resetCopy);
   try {
@@ -152,8 +118,34 @@ copy.addEventListener('click', async () => {
 });
 
 // The two crests echo the horizon in the portrait.
-for (let i = 0; i < 19; i++) {
+for (let i = 0; !casePage && i < 19; i++) {
   const wave = document.createElementNS('http://www.w3.org/2000/svg','path');
   wave.setAttribute('d', 'M-80 ' + (405+i*7) + ' C200 ' + (640-i*5) + ' 330 ' + (346+i*9) + ' 660 ' + (485+i*2) + ' S1010 ' + (176+i*16) + ' 1320 ' + (277+i*10) + ' Q1490 ' + (338+i*7.5) + ' 1680 ' + (118+i*11));
   $('#lines').append(wave);
+}
+
+
+if (casePage) {
+  const viewer = $('#viewer');
+  const buttons = $$('.shot');
+  const picture = viewer.querySelector('img');
+  let current = 0;
+  function present(index) {
+    current = (index + buttons.length) % buttons.length;
+    const source = buttons[current].querySelector('img');
+    picture.src = source.src;
+    picture.alt = source.alt;
+    $('#image-caption').textContent = source.alt;
+    $('#image-number').textContent = (current + 1) + ' / ' + buttons.length;
+    if (!viewer.open) viewer.showModal();
+  }
+  buttons.forEach((b,i) => b.addEventListener('click', () => present(i)));
+  $('#viewer-close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => {if(event.target === viewer) viewer.close()});
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') present(current - 1);
+    if (event.key === 'ArrowRight') present(current + 1);
+  });
+  $('#viewer-prev').addEventListener('click', () => present(current - 1));
+  $('#viewer-next').addEventListener('click', () => present(current + 1));
 }

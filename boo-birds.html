@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>부우버드 | 이진명</title>
+  <meta name="description" content="학교 마스코트 ‘부’를 날려 백년관 앞 구조물을 무너뜨리는 2D 물리 퍼즐 게임입니다.">
+  <link rel="canonical" href="https://jinmyeong01.github.io/boo-birds.html">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="부우버드 | 이진명">
+  <meta property="og:description" content="학교 마스코트 ‘부’를 날려 백년관 앞 구조물을 무너뜨리는 2D 물리 퍼즐 게임입니다.">
+  <meta property="og:url" content="https://jinmyeong01.github.io/boo-birds.html">
+  <meta property="og:image" content="https://jinmyeong01.github.io/assets/jinmyeong.webp">
+  <meta property="og:image:alt" content="바닷가에서 찍은 이진명의 프로필 사진">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/portfolio-v2.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="case.css">
+  <script src="main.js?v=2" defer></script>
+</head>
+<body class="case-page">
+<a href="#section-1" class="skip">본문으로 바로가기</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+  <symbol id="wave" viewBox="0 0 38 30"><path d="M2 10Q10 1 19 9T36 8M2 21q8-9 17-1t17-1" stroke-width="4.3"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.3 1.2-3.11-.12-.3-.52-1.48.12-3.07 0 0 .98-.31 3.19 1.19a11.2 11.2 0 0 1 5.82 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.59.24 2.77.12 3.07.74.81 1.19 1.84 1.19 3.11 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.17c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2.3" y="4.2" width="19.4" height="15.5" rx="2.6"/><path d="m3.3 6 8.7 6.6L20.7 6"/></symbol>
+  <symbol id="blog" viewBox="0 0 24 24"><path d="M5 20h12M5 2.7h14V21H6a2 2 0 0 1-2-2V4a1.3 1.3 0 0 1 1-1.3ZM4 19a2 2 0 0 1 2-2h13M8 7h6.5m-6.5 4h4"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13.2A9.2 9.2 0 0 1 10.8 3 9.3 9.3 0 1 0 21 13.2Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2m10-10h-2M4 12H2m17-7-1.5 1.5M6.5 17.5 5 19M5 5l1.5 1.5m11 11L19 19"/></symbol>
+  <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9.5a2 2 0 0 0 2 2h1"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m3 12 6 6L21 6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+  <symbol id="ai" viewBox="0 0 24 24"><path d="M9.5 4.5C8.4 11 7.7 11.9 2 13c5.7 1.1 6.4 2 7.5 8.5C10.6 15 11.3 14.1 17 13c-5.7-1.1-6.4-2-7.5-8.5ZM18 2v6m-3-3h6m-2 12v4m-2-2h4"/></symbol>
+  <symbol id="server" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.8m-.8 11h.8"/></symbol>
+  <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12l9-5m-9 5L3 7"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html#about" aria-label="이진명 홈"><svg aria-hidden="true"><use href="#wave"/></svg>Jinmyeong</a>
+    <nav id="nav" aria-label="프로젝트 이동"><a href="dasi-find.html">다시찾음</a><a href="room-ar.html">가상의방</a><a href="boo-birds.html" aria-current="page">부우버드</a><a href="rasengan.html">나선환</a></nav>
+    <div class="tools">
+      <button class="icon-button" id="theme" type="button" aria-label="다크 모드로 전환"><svg aria-hidden="true" class="moon"><use href="#moon"/></svg><svg aria-hidden="true" class="sun"><use href="#sun"/></svg></button>
+      <button class="icon-button" id="menu-button" type="button" aria-label="메뉴 열기" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="top" class="wrap">
+  <a class="back" href="index.html#projects"><svg aria-hidden="true"><use href="#arrow"/></svg>프로젝트 목록</a>
+  <header class="case-hero">
+    <div>
+      <p class="eyebrow">Game · Unity 2D</p>
+      <h1>부우버드</h1>
+      <p class="brief">학교 마스코트 ‘부’를 날려 백년관 앞 구조물을 무너뜨리는 2D 물리 퍼즐 게임입니다.</p>
+      <dl class="facts"><div><dt>기간</dt><dd>2025.03 – 06</dd></div><div><dt>구성</dt><dd>4인 팀</dd></div><div><dt>역할</dt><dd>팀장</dd></div></dl>
+      <ul class="tags"><li>Unity</li><li>C#</li><li>Physics 2D</li></ul>
+      <div class="links"><a class="button primary" href="https://github.com/Jinmyeong01/BooBirds_17" rel="noopener" target="_blank">GitHub <svg aria-hidden="true"><use href="#up-right"/></svg></a><a class="button" href="https://github.com/Jinmyeong01/BooBirds_17/blob/master/Assets/Scripts/SlingShot.cs" rel="noopener" target="_blank">조작 코드 <svg aria-hidden="true"><use href="#up-right"/></svg></a></div>
+    </div>
+    <div class="cover stage"><img src="assets/boo-select.webp" alt="다섯 개의 황금알 버튼이 있는 스테이지 선택 화면"></div>
+  </header>
+  <div class="reading">
+    <aside class="section-links" aria-label="이 페이지의 목차"><a href="#section-1"><span>01</span>기획과 역할</a><a href="#section-2"><span>02</span>게임 화면</a><a href="#section-3"><span>03</span>조작과 물리</a><a href="#section-4"><span>04</span>문제 해결</a><a href="#section-5"><span>05</span>결과와 회고</a></aside>
+    <article><section id="section-1"><div class="chapter">01 &nbsp; / &nbsp; 기획과 역할</div><h2>백년관 앞 운동장을 게임 무대로</h2>
+ <p>매일 지나는 캠퍼스가 게임 속 배경이 되면 어떨까요? 한국외국어대학교 글로벌캠퍼스의 백년관과 운동장을 한 장면에 담았습니다. 플레이어는 학교 마스코트 ‘부’를 뒤로 당겼다가 놓아, 제한된 횟수 안에 구조물 속 목표물을 모두 맞힙니다.</p>
+ <p>처음에는 팀원들에게 익숙한 Python과 C++을 검토했습니다. 캐릭터가 날아가고 블록이 연달아 넘어지는 모습을 빠르게 시험하기 위해 Unity와 C#을 선택했습니다.</p><dl class="records"><div><dt>팀에서 만든 기능</dt><dd>캐릭터, 구조물, 목표물, 카메라를 나누어 구현하고 Unity 장면 하나로 합쳤습니다.</dd></div><div><dt>제가 맡은 일</dt><dd>팀장으로서 배경과 바닥을 구성하고, 캐릭터를 당길 때 보이는 줄과 예상 궤적을 구현했습니다. 게임 상태를 정의하고 팀원들의 코드를 병합하며 오류를 수정했습니다.</dd></div><div><dt>추가 개발</dt><dd>5월 최종보고서 이후에는 메인 타이틀과 스테이지 선택, 별과 점수를 보여주는 결과 화면을 작업했습니다.</dd></div></dl></section>
+<section id="section-2"><div class="chapter">02 &nbsp; / &nbsp; 게임 화면</div><h2>스테이지를 고르고 결과를 확인하기</h2><div class="gallery game-shots"><figure><button class="shot" type="button" aria-haspopup="dialog" aria-label="스테이지 선택 · 숫자가 적힌 황금알 다섯 개 크게 보기"><img src="assets/boo-select.webp" alt="스테이지 선택 · 숫자가 적힌 황금알 다섯 개" loading="lazy"><span><svg aria-hidden="true"><use href="#expand"/></svg></span></button><figcaption>스테이지 선택 · 숫자가 적힌 황금알 다섯 개</figcaption></figure><figure><button class="shot" type="button" aria-haspopup="dialog" aria-label="게임 시작 · 백년관 앞에 대기 중인 ‘부’ 크게 보기"><img src="assets/boo-start.webp" alt="게임 시작 · 백년관 앞에 대기 중인 ‘부’" loading="lazy"><span><svg aria-hidden="true"><use href="#expand"/></svg></span></button><figcaption>게임 시작 · 백년관 앞에 대기 중인 ‘부’</figcaption></figure><figure><button class="shot" type="button" aria-haspopup="dialog" aria-label="플레이 중 · 구조물에 닿는 순간 크게 보기"><img src="assets/boo-impact.webp" alt="플레이 중 · 구조물에 닿는 순간" loading="lazy"><span><svg aria-hidden="true"><use href="#expand"/></svg></span></button><figcaption>플레이 중 · 구조물에 닿는 순간</figcaption></figure><figure><button class="shot" type="button" aria-haspopup="dialog" aria-label="결과 화면 · 별 세 개와 300점 크게 보기"><img src="assets/boo-result.webp" alt="결과 화면 · 별 세 개와 300점" loading="lazy"><span><svg aria-hidden="true"><use href="#expand"/></svg></span></button><figcaption>결과 화면 · 별 세 개와 300점</figcaption></figure></div><p>스테이지 선택 화면에는 1부터 5까지 번호가 붙은 황금알 버튼을 배치했습니다. 게임이 끝나면 점수와 별을 보여주고, 다시 도전하거나 다음 스테이지로 가거나 메뉴를 선택할 수 있도록 버튼을 배치했습니다.</p>
+ <p class="caption">게임 시작과 충돌 장면은 5월 최종보고서에서, 스테이지 선택과 결과 화면은 6월 Unity 개발 기록에서 가져왔습니다.</p></section>
+<section id="section-3"><div class="chapter">03 &nbsp; / &nbsp; 조작과 물리</div><h2>한 번의 드래그를 세 상태로 나누기</h2><p>캐릭터를 당기는 동작과 화면을 움직이는 동작 모두 드래그로 시작합니다. 두 동작이 겹치지 않도록 현재 상태에 따라 입력을 다르게 처리했습니다.</p><ol class="flow"><li><strong>대기 · Idle</strong><p>캐릭터를 대기 위치에 두고 중력을 끕니다. 손으로 잡기 쉽도록 이때만 캐릭터의 터치 판정 영역을 넓혔습니다.</p></li><li><strong>당기기 · UserPulling</strong><p>포인터 위치를 게임 좌표로 변환하고, 줄의 양 끝과 캐릭터를 연결합니다. 당기는 동안에는 카메라가 함께 움직이지 않도록 했습니다.</p></li><li><strong>비행 · BirdFlying</strong><p>손을 떼면 물리 엔진이 움직임을 맡습니다. 카메라는 캐릭터를 따라가고, 블록은 충돌 속도에 따라 밀리거나 부서집니다.</p></li></ol><div class="gallery wide-pair"><figure><button class="shot" type="button" aria-haspopup="dialog" aria-label="방향을 정하는 장면 크게 보기"><img src="assets/boo-aim.webp" alt="방향을 정하는 장면" loading="lazy"><span><svg aria-hidden="true"><use href="#expand"/></svg></span></button><figcaption>방향을 정하는 장면</figcaption></figure><figure><button class="shot" type="button" aria-haspopup="dialog" aria-label="충돌 후 무너진 구조물 크게 보기"><img src="assets/boo-finish.webp" alt="충돌 후 무너진 구조물" loading="lazy"><span><svg aria-hidden="true"><use href="#expand"/></svg></span></button><figcaption>충돌 후 무너진 구조물</figcaption></figure></div></section>
+<section id="section-4"><div class="chapter">04 &nbsp; / &nbsp; 문제 해결</div><h2>조작을 취소했는데 ‘부’가 튕겨 나갔습니다</h2><p>방향을 다시 잡으려고 캐릭터를 원점 근처로 돌려놓아도 손을 떼는 순간 날아가는 경우가 있었습니다. 같은 입력에서 취소와 진행을 구별하는 조건이 필요했습니다.</p>
+ <h3>취소 동작을 따로 처리했습니다</h3>
+ <p>짧게 움직였다가 놓으면 캐릭터를 대기 위치로 부드럽게 돌려보냈습니다. 복귀하는 도중에도 줄을 그리는 기준점을 함께 갱신해 줄과 캐릭터가 따로 움직이는 현상을 막았습니다.</p>
+ <h3>운동장 위에서도 궤적이 잘 보이게 했습니다</h3>
+ <p>운동장의 흰 선과 예상 경로가 겹쳐 방향을 읽기 어려웠습니다. 예상 위치 15개를 계산해 점선으로 표시하고, 실제 움직임과 미리보기에 같은 시작 위치와 중력을 적용했습니다.</p></section>
+<section id="section-5"><div class="chapter">05 &nbsp; / &nbsp; 결과와 회고</div><h2>장면을 합치고 나서 발견한 문제</h2><p>각 기능이 따로 동작해도 한 장면에서 실행하면 새로운 문제가 생겼습니다. 팀은 카메라가 맵 밖까지 이동하는 범위를 제한하고, 충돌 후 이미지가 사라지는 문제는 투명도 설정과 스프라이트 표시 순서를 점검해 해결했습니다.</p>
+ <p>6월 결과 화면 테스트에서는 ‘다시 하기’가 정상이어도 ‘메뉴’를 누르면 같은 스테이지가 다시 열리는 경우가 있었습니다. 버튼이 보이는 것과 올바른 장면으로 이동하는 것을 별도 항목으로 확인해야 한다는 점을 배웠습니다.</p><div class="refs"><a href="https://github.com/Jinmyeong01/BooBirds_17/commits/master/" target="_blank" rel="noopener">5월 개발 기록<svg aria-hidden="true"><use href="#up-right"/></svg></a><a href="https://github.com/Jinmyeong01/BooBirds_17/blob/master/Assets/Scripts/Enums.cs" target="_blank" rel="noopener">게임 상태 정의<svg aria-hidden="true"><use href="#up-right"/></svg></a></div></section></article>
+  </div>
+  <div class="afterwords">
+    <a class="back" href="index.html#projects"><svg aria-hidden="true"><use href="#arrow"/></svg>프로젝트 목록</a>
+    <a class="next" href="rasengan.html"><span>다음 프로젝트</span>나선환 프로젝트 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+</main>
+<footer><div class="wrap end">
+  <small>© 2026 Jinmyeong Lee</small>
+  <a href="mailto:ljmpys@naver.com">Email <svg aria-hidden="true"><use href="#mail"/></svg></a>
+  <a href="https://github.com/Jinmyeong01" target="_blank" rel="noopener">GitHub <svg aria-hidden="true"><use href="#up-right"/></svg></a>
+  <a href="#top" aria-label="맨 위로"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</div></footer>
+<dialog id="viewer" aria-labelledby="image-caption">
+  <div class="lightbox">
+    <div class="viewer-bar"><span id="image-number"></span><button class="icon-button" type="button" id="viewer-close" aria-label="이미지 닫기" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <img alt="">
+    <div class="viewer-bar">
+      <button class="icon-button" type="button" id="viewer-prev" aria-label="이전 이미지"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <span id="image-caption" aria-live="polite"></span>
+      <button class="icon-button" type="button" id="viewer-next" aria-label="다음 이미지"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </div>
+</dialog>
+</body></html>
