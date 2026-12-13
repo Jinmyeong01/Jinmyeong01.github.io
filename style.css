@@ -1,4 +1,4 @@
-@font-face{font-family:Portfolio;src:url(assets/portfolio-v2.woff2) format("woff2");font-display:swap;font-weight:100 900}
+@font-face{font-family:Portfolio;src:url(assets/portfolio-v3.woff2) format("woff2");font-display:swap;font-weight:100 900}
 :root{
   --bg:#fff;--ink:#17222c;--body:#4c5b68;--sub:#63727e;--line:#e3e9eb;
   --tint:#f2f6f7;--foot:#f3f8f8;--accent:#007e76;--bright:#0b9e91;--marker:#98e1d4;
@@ -116,9 +116,14 @@ section h2::after,footer h2::after{content:'';display:inline-block;background:va
 footer{background:var(--foot)}
 .contact-main{gap:32px;padding-block:72px}
 .contact-main p{margin-top:15px}
+.contact-links{display:grid;justify-items:start;gap:6px;flex-shrink:0}
+.insta-address{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:18px;font-weight:570;letter-spacing:-.02em;color:var(--body)}
+.insta-address:hover{color:var(--accent)}
+.insta-address svg:first-child{width:22px;height:22px;color:var(--accent)}
+.insta-address svg:last-child{width:16px;height:16px}
 .address{position:relative;gap:10px;flex-shrink:0}
 .address a{font-size:clamp(24px,2.5vw,34px);font-weight:640;letter-spacing:-.04em}
-#copied{position:absolute;right:4px;bottom:-21px;font-size:14px;color:var(--accent)}
+#copied{position:absolute;right:4px;bottom:100%;font-size:14px;color:var(--accent);background:var(--foot)}
 .end{gap:26px;padding:24px 0;border-top:1px solid var(--line);color:var(--body)}
 .end small{font-size:14px;margin-right:auto}
 .end a{gap:5px;font-size:15px;font-weight:550}
@@ -203,6 +208,21 @@ footer{background:var(--foot)}
   .section-heading{flex-direction:column;align-items:flex-start;row-gap:14px}
   .end{gap:10px}
   .end a:not(:last-child) svg{display:none}
+}
+.intro .links{gap:10px}
+.intro .button{padding:0 16px;gap:8px}
+@media(min-width:761px) and (max-width:1100px){
+  .intro .links{gap:7px}
+  .intro .button{font-size:14px;gap:6px;padding-inline:9px}
+  .intro .button svg{width:17px;height:17px}
+}
+@media(max-width:480px),(min-width:761px) and (max-width:885px){
+  .intro .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:410px}
+  .intro .button{padding-inline:5px}
+}
+@media(min-width:481px) and (max-width:570px){
+  .intro .links{gap:8px}
+  .intro .button{padding-inline:10px;gap:6px}
 }
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}

@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>나선환 프로젝트 | 이진명</title>
   <meta name="description" content="웹캠 앞에서 손을 펼치면 파란 구체가 손바닥 위에 나타납니다. 손을 기울이거나 카메라에 가까이 가져가면 효과도 함께 움직입니다.">
   <link rel="canonical" href="https://jinmyeong01.github.io/rasengan.html">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#10191f">
   <meta property="og:type" content="website">
   <meta property="og:title" content="나선환 프로젝트 | 이진명">
   <meta property="og:description" content="웹캠 앞에서 손을 펼치면 파란 구체가 손바닥 위에 나타납니다. 손을 기울이거나 카메라에 가까이 가져가면 효과도 함께 움직입니다.">
@@ -15,10 +15,10 @@
   <meta property="og:image:alt" content="바닷가에서 찍은 이진명의 프로필 사진">
   <meta property="og:locale" content="ko_KR">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/portfolio-v2.woff2" as="font" type="font/woff2" crossorigin>
-  <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
-  <link rel="stylesheet" href="style.css?v=2">
-  <link rel="stylesheet" href="case.css">
+  <link rel="preload" href="assets/portfolio-v3.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name=theme-color]').content='#ffffff'}}catch{}</script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="case.css?v=3">
   <script src="main.js?v=2" defer></script>
 </head>
 <body class="case-page">
@@ -47,7 +47,7 @@
     <a class="brand" href="index.html#about" aria-label="이진명 홈"><svg aria-hidden="true"><use href="#wave"/></svg>Jinmyeong</a>
     <nav id="nav" aria-label="프로젝트 이동"><a href="dasi-find.html">다시찾음</a><a href="room-ar.html">가상의방</a><a href="boo-birds.html">부우버드</a><a href="rasengan.html" aria-current="page">나선환</a></nav>
     <div class="tools">
-      <button class="icon-button" id="theme" type="button" aria-label="다크 모드로 전환"><svg aria-hidden="true" class="moon"><use href="#moon"/></svg><svg aria-hidden="true" class="sun"><use href="#sun"/></svg></button>
+      <button class="icon-button" id="theme" type="button" aria-label="라이트 모드로 전환"><svg aria-hidden="true" class="moon"><use href="#moon"/></svg><svg aria-hidden="true" class="sun"><use href="#sun"/></svg></button>
       <button class="icon-button" id="menu-button" type="button" aria-label="메뉴 열기" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true"><use href="#menu"/></svg></button>
     </div>
   </div>

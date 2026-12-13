@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>이진명 | AI &amp; Backend Developer</title>
   <meta name="description" content="AI와 백엔드에 관심이 있는 개발자 이진명입니다. 다시찾음, 가상의방, 부우버드, 나선환 프로젝트를 소개합니다.">
   <link rel="canonical" href="https://jinmyeong01.github.io/">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#10191f">
   <meta property="og:type" content="website">
   <meta property="og:title" content="이진명 | AI &amp; Backend Developer">
   <meta property="og:description" content="분실물 검색부터 AR 가구 배치까지, 개발자 이진명의 프로젝트와 개발 기록입니다.">
@@ -15,9 +15,9 @@
   <meta property="og:image:alt" content="바닷가에서 찍은 이진명의 프로필 사진">
   <meta property="og:locale" content="ko_KR">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/portfolio-v2.woff2" as="font" type="font/woff2" crossorigin>
-  <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="preload" href="assets/portfolio-v3.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name=theme-color]').content='#ffffff'}}catch{}</script>
+  <link rel="stylesheet" href="style.css?v=3">
   <script src="main.js?v=2" defer></script>
 </head>
 <body>
@@ -26,6 +26,7 @@
   <symbol id="wave" viewBox="0 0 38 30"><path d="M2 10Q10 1 19 9T36 8M2 21q8-9 17-1t17-1" stroke-width="4.3"/></symbol>
   <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.77 2.72 1.26 3.38.96.1-.75.4-1.26.73-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.3 1.2-3.11-.12-.3-.52-1.48.12-3.07 0 0 .98-.31 3.19 1.19a11.2 11.2 0 0 1 5.82 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.59.24 2.77.12 3.07.74.81 1.19 1.84 1.19 3.11 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.17c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
   <symbol id="mail" viewBox="0 0 24 24"><rect x="2.3" y="4.2" width="19.4" height="15.5" rx="2.6"/><path d="m3.3 6 8.7 6.6L20.7 6"/></symbol>
+  <symbol id="instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.15"/><circle cx="17.55" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></symbol>
   <symbol id="blog" viewBox="0 0 24 24"><path d="M5 20h12M5 2.7h14V21H6a2 2 0 0 1-2-2V4a1.3 1.3 0 0 1 1-1.3ZM4 19a2 2 0 0 1 2-2h13M8 7h6.5m-6.5 4h4"/></symbol>
   <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13.2A9.2 9.2 0 0 1 10.8 3 9.3 9.3 0 1 0 21 13.2Z"/></symbol>
   <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2m10-10h-2M4 12H2m17-7-1.5 1.5M6.5 17.5 5 19M5 5l1.5 1.5m11 11L19 19"/></symbol>
@@ -50,7 +51,7 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="tools">
-      <button class="icon-button" id="theme" type="button" aria-label="다크 모드로 전환"><svg aria-hidden="true" class="moon"><use href="#moon"/></svg><svg aria-hidden="true" class="sun"><use href="#sun"/></svg></button>
+      <button class="icon-button" id="theme" type="button" aria-label="라이트 모드로 전환"><svg aria-hidden="true" class="moon"><use href="#moon"/></svg><svg aria-hidden="true" class="sun"><use href="#sun"/></svg></button>
       <button class="icon-button" id="menu-button" type="button" aria-label="메뉴 열기" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true"><use href="#menu"/></svg></button>
     </div>
   </div>
@@ -71,6 +72,7 @@
           <a class="button primary" href="https://github.com/Jinmyeong01" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
           <a class="button" href="mailto:ljmpys@naver.com"><svg aria-hidden="true"><use href="#mail"/></svg>Email</a>
           <a class="button" href="https://jinlight-tech.tistory.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#blog"/></svg>Blog</a>
+          <a class="button" href="https://www.instagram.com/jinlight_lee/" target="_blank" rel="noopener" aria-label="Instagram @jinlight_lee"><svg aria-hidden="true"><use href="#instagram"/></svg>Instagram</a>
         </div>
       </div>
       <figure class="photo">
@@ -115,7 +117,7 @@
         <div class="info">
           <p class="type">AI · AR <span>2026</span><span>팀장</span></p>
           <h3><a href="room-ar.html">가상의방<svg aria-hidden="true"><use href="#up-right"/></svg></a></h3>
-          <p class="blurb">가구 사진을 3D 모델로 만들고, 방에 배치한 가구의 크기와 간격을 휴대폰 AR로 확인하는 앱입니다.</p>
+          <p class="blurb">판매자가 웹에 등록한 3D 가구를 구매자가 방에 배치하고 휴대폰 AR로 확인하는 앱입니다.</p>
           <ul class="tags"><li>TRELLIS</li><li>Python</li><li>Unity</li><li>AR</li></ul>
         </div>
       </article>
@@ -163,10 +165,13 @@
         <h2>Contact</h2>
         <p>프로젝트에 관해 궁금한 점이 있다면 편하게 연락해 주세요.</p>
       </div>
-      <div class="address">
-        <a href="mailto:ljmpys@naver.com">ljmpys@naver.com</a>
-        <button type="button" class="icon-button" id="copy-button" aria-label="이메일 주소 복사"><svg aria-hidden="true"><use href="#copy"/></svg></button>
-        <span role="status" id="copied"></span>
+      <div class="contact-links">
+        <div class="address">
+          <a href="mailto:ljmpys@naver.com">ljmpys@naver.com</a>
+          <button type="button" class="icon-button" id="copy-button" aria-label="이메일 주소 복사"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+          <span role="status" id="copied"></span>
+        </div>
+        <a class="insta-address" href="https://www.instagram.com/jinlight_lee/" rel="noopener" target="_blank" aria-label="Instagram @jinlight_lee"><svg aria-hidden="true"><use href="#instagram"/></svg>@jinlight_lee <svg aria-hidden="true"><use href="#up-right"/></svg></a>
       </div>
     </div>
     <div class="end">
